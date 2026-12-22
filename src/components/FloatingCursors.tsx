@@ -94,7 +94,7 @@ export const FloatingCursors: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden z-[5] select-none"
+      className="pointer-events-none absolute inset-0 overflow-hidden z-20 select-none"
     >
       {CURSORS.map((cursor) => {
         const pos = positions[cursor.id];

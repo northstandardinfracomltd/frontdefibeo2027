@@ -60,17 +60,17 @@ export default function App() {
       ================================================================= */}
       <section className="relative w-full bg-[#3a0a2a] text-white overflow-hidden">
 
-        {/* Roaming collaborative cursors across the full-width hero */}
+        {/* Roaming collaborative cursors across the full-width hero (z-20: over title, under buttons) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
+          className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
         >
           <FloatingCursors />
         </div>
 
-        <div className="relative z-10 w-full px-6 sm:px-10 lg:px-14 pt-6 pb-20 sm:pb-24 lg:pb-28 flex flex-col">
-          {/* Full-width Header Row */}
-          <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="relative w-full px-6 sm:px-10 lg:px-14 pt-6 pb-20 sm:pb-24 lg:pb-28 flex flex-col">
+          {/* Full-width Header Row (z-30: above floating cursors) */}
+          <header className="relative z-30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <a
               href="#"
               aria-label="Defibeo"
@@ -123,15 +123,17 @@ export default function App() {
             </div>
           </header>
 
-          {/* Full-width Big Title & Primary CTA (opens Réservez Un Appel popup) */}
+          {/* Full-width Big Title (z-10: below floating cursors) & Primary CTA (z-30: above floating cursors) */}
           <div className="w-full mt-16 sm:mt-20 lg:mt-24">
-            <HeroTitle
-              line1={t.hero.titleLine1}
-              line2Prefix={t.hero.titleLine2Prefix}
-              line2Cycling={t.hero.titleLine2Cycling}
-              line2Suffix={t.hero.titleLine2Suffix}
-              line3={t.hero.titleLine3}
-            />
+            <div className="relative z-10">
+              <HeroTitle
+                line1={t.hero.titleLine1}
+                line2Prefix={t.hero.titleLine2Prefix}
+                line2Cycling={t.hero.titleLine2Cycling}
+                line2Suffix={t.hero.titleLine2Suffix}
+                line3={t.hero.titleLine3}
+              />
+            </div>
 
             <div className="relative z-30 mt-10 sm:mt-12 flex justify-center sm:block">
               <button
@@ -248,18 +250,19 @@ export default function App() {
         t={t.modals}
       />
 
-      {/* Popup Overlay : Réservez Un Appel (plein écran sur mobile vertical) */}
+      {/* Popup Overlay : Réservez Un Appel (plein écran avec scroll interne sur mobile vertical) */}
       {isBookingOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`${t.booking.reserveLine1} ${t.booking.reserveLine2}`}
           onClick={closeBookingModal}
-          className="fixed inset-0 z-50 bg-[#020A1E]/75 backdrop-blur-sm overflow-y-auto flex items-stretch sm:items-center justify-center p-0 sm:p-6"
+          className="fixed inset-0 z-50 h-[100dvh] bg-white sm:bg-[#020A1E]/75 sm:backdrop-blur-sm overflow-y-auto overscroll-contain p-0 sm:p-6 sm:flex sm:items-center sm:justify-center"
+          style={{ WebkitOverflowScrolling: 'touch' }}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full sm:max-w-[540px] min-h-[100dvh] sm:min-h-0 sm:my-auto flex flex-col"
+            className="w-full sm:max-w-[540px] sm:my-auto"
           >
             <BookingCard t={t.booking} onClose={closeBookingModal} />
           </div>

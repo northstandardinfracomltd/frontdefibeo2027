@@ -223,10 +223,10 @@ export const BookingCard: React.FC<BookingCardProps> = ({
   return (
     <div
       id="booking-card"
-      className={`defibeo-booking-card w-full sm:max-w-[540px] flex-1 sm:flex-initial min-h-[100dvh] sm:min-h-0 bg-white overflow-hidden transition-all duration-300 ${
+      className={`defibeo-booking-card w-full sm:max-w-[540px] bg-white overflow-visible sm:overflow-hidden pb-10 sm:pb-0 transition-all duration-300 ${
         highlightPulse
-          ? 'ring-4 ring-[#769EFF]/45 shadow-[0_24px_60px_rgba(0,0,0,0.42)]'
-          : 'shadow-[0_22px_54px_rgba(0,0,0,0.34)]'
+          ? 'sm:ring-4 sm:ring-[#769EFF]/45 sm:shadow-[0_24px_60px_rgba(0,0,0,0.42)]'
+          : 'sm:shadow-[0_22px_54px_rgba(0,0,0,0.34)]'
       }`}
     >
       {/* Call Overview & Meta — sans line-divider au-dessus du calendrier */}
