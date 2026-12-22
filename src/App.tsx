@@ -115,8 +115,6 @@ export default function App() {
               {/* Bouton Accès au logiciel — style primaire exact page de connexion */}
               <a
                 href={CONSOLE_LOGIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="defibeo-vitrine-btn-primary defibeo-vitrine-left-focusable"
               >
                 <span>{t.nav.login}</span>
