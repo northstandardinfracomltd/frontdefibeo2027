@@ -223,7 +223,7 @@ export const BookingCard: React.FC<BookingCardProps> = ({
   return (
     <div
       id="booking-card"
-      className={`defibeo-booking-card w-full max-w-[540px] bg-white overflow-hidden transition-all duration-300 ${
+      className={`defibeo-booking-card w-full sm:max-w-[540px] flex-1 sm:flex-initial min-h-[100dvh] sm:min-h-0 bg-white overflow-hidden transition-all duration-300 ${
         highlightPulse
           ? 'ring-4 ring-[#769EFF]/45 shadow-[0_24px_60px_rgba(0,0,0,0.42)]'
           : 'shadow-[0_22px_54px_rgba(0,0,0,0.34)]'

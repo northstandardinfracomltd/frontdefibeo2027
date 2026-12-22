@@ -16,24 +16,24 @@ const CURSORS: CursorConfig[] = [
     name: 'Joshua',
     color: '#2B6BFF',
     tilt: 2.5,
-    bounds: { xMin: 8, xMax: 44, yMin: 18, yMax: 48 },
-    initial: { x: 16, y: 24 },
+    bounds: { xMin: 6, xMax: 42, yMin: 16, yMax: 44 },
+    initial: { x: 14, y: 22 },
   },
   {
     id: 'maks',
     name: 'Maks',
     color: '#7C4DFF',
     tilt: -2,
-    bounds: { xMin: 50, xMax: 84, yMin: 20, yMax: 74 },
-    initial: { x: 74, y: 28 },
+    bounds: { xMin: 50, xMax: 82, yMin: 18, yMax: 56 },
+    initial: { x: 74, y: 26 },
   },
   {
     id: 'julia',
     name: 'Julia',
     color: '#00A35C',
     tilt: 1.5,
-    bounds: { xMin: 24, xMax: 74, yMin: 64, yMax: 88 },
-    initial: { x: 56, y: 78 },
+    bounds: { xMin: 18, xMax: 72, yMin: 46, yMax: 62 },
+    initial: { x: 56, y: 56 },
   },
 ];
 
@@ -94,7 +94,7 @@ export const FloatingCursors: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden z-20 select-none"
+      className="pointer-events-none absolute inset-0 overflow-hidden z-[5] select-none"
     >
       {CURSORS.map((cursor) => {
         const pos = positions[cursor.id];

@@ -345,6 +345,9 @@ html.is-edge [style*="font-weight:100"] {
     padding: 9px 13px !important;
     font-size: 18px !important;
   }
+  .defibeo-booking-card {
+    border-radius: 0 !important;
+  }
 }
 
 .pixelated {

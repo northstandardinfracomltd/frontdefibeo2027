@@ -133,7 +133,7 @@ export default function App() {
               line3={t.hero.titleLine3}
             />
 
-            <div className="mt-10 sm:mt-12 flex justify-center sm:block">
+            <div className="relative z-30 mt-10 sm:mt-12 flex justify-center sm:block">
               <button
                 type="button"
                 onClick={openBookingModal}
@@ -248,18 +248,18 @@ export default function App() {
         t={t.modals}
       />
 
-      {/* Popup Overlay : Réservez Un Appel */}
+      {/* Popup Overlay : Réservez Un Appel (plein écran sur mobile vertical) */}
       {isBookingOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`${t.booking.reserveLine1} ${t.booking.reserveLine2}`}
           onClick={closeBookingModal}
-          className="fixed inset-0 z-50 bg-[#020A1E]/75 backdrop-blur-sm overflow-y-auto flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#020A1E]/75 backdrop-blur-sm overflow-y-auto flex items-stretch sm:items-center justify-center p-0 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[540px] my-auto"
+            className="w-full sm:max-w-[540px] min-h-[100dvh] sm:min-h-0 sm:my-auto flex flex-col"
           >
             <BookingCard t={t.booking} onClose={closeBookingModal} />
           </div>
@@ -271,8 +271,8 @@ export default function App() {
           aria-label="Certification HDS v2.0"
           className="fixed inset-x-0 bottom-0 z-40 bg-white border-t border-[#E5E7EB] shadow-[0_-8px_28px_rgba(15,23,42,0.08)]"
         >
-          <div className="w-full px-5 sm:px-8 lg:px-12 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-6">
-            <p className="text-[13.5px] sm:text-[15px] leading-[1.48] text-[#000000]">
+          <div className="w-full px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-6">
+            <p className="text-[11.5px] sm:text-[15px] leading-[1.38] sm:leading-[1.48] text-[#000000]">
               <span className="font-spezial font-normal text-[#000000]">
                 Le saviez-vous?
               </span>{' '}
@@ -281,7 +281,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowHdsBanner(false)}
-              className="defibeo-vitrine-btn-primary defibeo-vitrine-left-focusable shrink-0 self-end sm:self-center"
+              className="defibeo-vitrine-btn-primary defibeo-vitrine-left-focusable shrink-0 self-end sm:self-center !h-[36px] sm:!h-[45px] !text-[14px] sm:!text-[18px] !px-4 sm:!px-[18px]"
             >
               <span>Fermer</span>
             </button>
