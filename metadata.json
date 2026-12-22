@@ -1,0 +1,6 @@
+{
+  "name": "Defibeo",
+  "description": "Logiciel métier leader pour la traçabilité, l'infogérance et la maintenance des défibrillateurs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,389 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Civilprom";
+  src: url("https://civilprom.s3.eu-north-1.amazonaws.com/Civilprom1.otf") format("opentype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "DefibeoMain";
+  src: url("https://civilprom.s3.eu-north-1.amazonaws.com/Civilprom1.otf") format("opentype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-sans: "Civilprom", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-spezial: "Zalando Sans Expanded", "Civilprom", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "DefibeoMain", "Civilprom", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color: #111111;
+    background-color: #ffffff;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p {
+    cursor: default;
+  }
+}
+
+/* Correctif de rendu DirectWrite sur Microsoft Edge Windows */
+html.is-edge body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.is-edge [style*="font-weight: 100"],
+html.is-edge [style*="font-weight:100"] {
+  font-weight: 400 !important;
+}
+
+.font-spezial {
+  font-family: var(--font-spezial);
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+/* ==========================================================================
+   Uniform Flat Squircle Button System (matches Français / Accès au logiciel)
+   ========================================================================== */
+
+/* Conteneur des 2 boutons du header (Français + Accès au logiciel) */
+.defibeo-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Icône Material Symbols Outlined "translate" */
+.defibeo-vitrine-btn-lang .material-symbols-outlined {
+  font-family: "Material Symbols Outlined" !important;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Bouton "Français" (Secondaire bleu nuit flat sur fond #061842) */
+.defibeo-vitrine-btn-lang,
+.defibeo-vitrine-btn-lang span:not(.material-symbols-outlined) {
+  font-family: "DefibeoMain", "Civilprom", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.defibeo-vitrine-btn-lang {
+  position: relative;
+  background: #562b46;
+  background-color: #562b46;
+  color: #f7eaf2;
+  border-radius: 14px;
+  font-size: 18px;
+  height: 45px;
+  padding: 9px 18px;
+  box-sizing: border-box;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+
+.defibeo-vitrine-btn-lang:hover {
+  background: #693656;
+  background-color: #693656;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Bouton Hero "Réservez une présentation" (jaune #f7ea83, texte #3a0a2a) */
+.defibeo-vitrine-btn-hero-cta,
+.defibeo-vitrine-btn-hero-cta span {
+  font-family: "DefibeoMain", "Civilprom", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.defibeo-vitrine-btn-hero-cta {
+  position: relative;
+  background: #f7ea83;
+  background-color: #f7ea83;
+  color: #3a0a2a;
+  border-radius: 14px;
+  font-size: 18px;
+  height: 45px;
+  padding: 9px 18px;
+  box-sizing: border-box;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.defibeo-vitrine-btn-hero-cta:hover {
+  background: #efe06e;
+  background-color: #efe06e;
+  box-shadow: none;
+}
+
+/* Bouton Primaire bleu flat (tous les CTA principaux + Accès au logiciel) */
+.defibeo-vitrine-btn-primary,
+.defibeo-vitrine-btn-primary span,
+.btn-defibeo-cta,
+.btn-defibeo-login {
+  font-family: "DefibeoMain", "Civilprom", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.defibeo-vitrine-btn-primary,
+.btn-defibeo-cta,
+.btn-defibeo-login {
+  position: relative;
+  background: #2b50f5;
+  background-color: #2b50f5;
+  color: #ffffff;
+  border-radius: 14px;
+  font-size: 18px;
+  height: 45px;
+  padding: 9px 18px;
+  box-sizing: border-box;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.defibeo-vitrine-btn-primary:hover,
+.btn-defibeo-cta:hover,
+.btn-defibeo-login:hover {
+  background: #2244de;
+  background-color: #2244de;
+  box-shadow: none;
+}
+
+/* Bouton Secondaire clair flat (créneaux / actions secondaires sur fond blanc) */
+.btn-defibeo-flat-light {
+  font-family: "DefibeoMain", "Civilprom", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  position: relative;
+  background: #eef2fb;
+  background-color: #eef2fb;
+  color: #132556;
+  border-radius: 14px;
+  font-size: 18px;
+  min-height: 45px;
+  padding: 9px 18px;
+  box-sizing: border-box;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+
+.btn-defibeo-flat-light:hover {
+  background: #dfe7fa;
+  background-color: #dfe7fa;
+  color: #2b50f5;
+  box-shadow: none;
+}
+
+/* Bouton icône circulaire flat (flèches mois du calendrier) */
+.btn-defibeo-flat-icon {
+  background: #eef2fb;
+  background-color: #eef2fb;
+  color: #132556;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+
+.btn-defibeo-flat-icon:hover:not(:disabled) {
+  background: #dfe7fa;
+  background-color: #dfe7fa;
+  color: #2b50f5;
+}
+
+/* Options lisibles pour les <select> natifs superposés en opacity: 0 */
+.defibeo-vitrine-btn-primary select,
+.defibeo-vitrine-btn-primary select option,
+.defibeo-vitrine-btn-lang select,
+.defibeo-vitrine-btn-lang select option {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+}
+
+/* Focus clavier accessible */
+.defibeo-vitrine-left-focusable:focus-visible {
+  outline: 2.5px solid #2e54ff;
+  outline-offset: 2px;
+}
+
+/* Carte "Réservez Un Appel" & champs en coins squircle */
+.defibeo-booking-card {
+  border-radius: 22px;
+}
+
+.defibeo-booking-input {
+  border-radius: 14px;
+}
+
+.defibeo-cursor-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  border-radius: 10px;
+}
+
+/* Coins Squircle natifs (fallback border-radius si non supporté) */
+@supports (corner-shape: squircle) {
+  .defibeo-vitrine-btn-primary,
+  .defibeo-vitrine-btn-lang,
+  .defibeo-vitrine-btn-hero-cta,
+  .btn-defibeo-cta,
+  .btn-defibeo-login,
+  .btn-defibeo-flat-light {
+    border-radius: 22px !important;
+    corner-shape: squircle !important;
+  }
+  .defibeo-booking-card {
+    border-radius: 36px !important;
+    corner-shape: squircle !important;
+  }
+  .defibeo-booking-input {
+    border-radius: 20px !important;
+    corner-shape: squircle !important;
+  }
+  .defibeo-cursor-badge {
+    border-radius: 16px !important;
+    corner-shape: squircle !important;
+  }
+}
+
+/* Adaptation Mobile (<= 640px) : 2 colonnes 50% / 50% dans le header */
+@media (max-width: 640px) {
+  .defibeo-header-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+  .defibeo-vitrine-btn-lang {
+    width: 100% !important;
+    height: 45px !important;
+    padding: 9px 12px !important;
+    font-size: 18px !important;
+    gap: 5px !important;
+  }
+  .defibeo-vitrine-btn-lang .material-symbols-outlined {
+    font-size: 18px !important;
+  }
+  .defibeo-header-actions .defibeo-vitrine-btn-primary {
+    width: 100% !important;
+    height: 45px !important;
+    padding: 9px 13px !important;
+    font-size: 18px !important;
+  }
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@keyframes heroTileBreathe {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45%,
+  55% {
+    opacity: 1;
+  }
+}
+
+.hero-tile-breathe {
+  animation-name: heroTileBreathe;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .defibeo-vitrine-btn-primary,
+  .defibeo-vitrine-btn-lang,
+  .btn-defibeo-cta,
+  .btn-defibeo-login,
+  .btn-defibeo-flat-light,
+  .btn-defibeo-flat-icon {
+    transition: none;
+  }
+  .hero-tile-breathe {
+    animation: none;
+    opacity: 0.65;
+  }
+}
