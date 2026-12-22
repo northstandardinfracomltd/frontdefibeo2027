@@ -22,6 +22,7 @@ export default function App() {
   const [lang, setLang] = useState<LanguageCode>('FR');
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [showHdsBanner, setShowHdsBanner] = useState(true);
 
   const t = TRANSLATIONS[lang];
   const currentLangOption =
@@ -263,6 +264,29 @@ export default function App() {
             <BookingCard t={t.booking} onClose={closeBookingModal} />
           </div>
         </div>
+      )}
+      {/* Sticky Bottom Banner : Certification HDS v2.0 */}
+      {showHdsBanner && (
+        <aside
+          aria-label="Certification HDS v2.0"
+          className="fixed inset-x-0 bottom-0 z-40 bg-white border-t border-[#E5E7EB] shadow-[0_-8px_28px_rgba(15,23,42,0.08)]"
+        >
+          <div className="w-full px-5 sm:px-8 lg:px-12 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-6">
+            <p className="text-[13.5px] sm:text-[15px] leading-[1.48] text-[#000000]">
+              <span className="font-spezial font-normal text-[#000000]">
+                Le saviez-vous?
+              </span>{' '}
+              Depuis 2026, le logiciel Defibeo via Google Cloud est bénéficiaire de la certification HDS v2.0 (Hébergeur de Données de Santé) selon la base normative ISO/IEC 27001 complétée par des exigences RGPD, de souveraineté dans l&apos;espace économique européen (EEE), de traçabilité et de réversibilité.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowHdsBanner(false)}
+              className="defibeo-vitrine-btn-primary defibeo-vitrine-left-focusable shrink-0 self-end sm:self-center"
+            >
+              <span>Fermer</span>
+            </button>
+          </div>
+        </aside>
       )}
     </div>
   );
