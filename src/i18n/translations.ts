@@ -161,7 +161,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       cta: 'Être rappelé',
     },
     div3: {
-      title: 'Robuste et rapide',
+      title: 'Robuste et rapide.',
       body: 'Aucun téléchargement requis. Accédez directement depuis votre navigateur habituel. Une expérience agréable, compréhensible et fluide.',
       cta: 'Créez votre compte',
     },

@@ -132,11 +132,11 @@ export default function App() {
               line3={t.hero.titleLine3}
             />
 
-            <div className="mt-10 sm:mt-12">
+            <div className="mt-10 sm:mt-12 flex justify-center sm:block">
               <button
                 type="button"
                 onClick={openBookingModal}
-                className="defibeo-vitrine-btn-hero-cta defibeo-vitrine-left-focusable"
+                className="defibeo-vitrine-btn-hero-cta defibeo-vitrine-left-focusable w-full sm:w-auto"
               >
                 <span>{t.hero.cta}</span>
               </button>

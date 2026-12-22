@@ -17,7 +17,7 @@ export const HeroTitle: React.FC<HeroTitleProps> = ({
   line3,
 }) => {
   return (
-    <h1 className="font-spezial w-full text-[clamp(34px,5.2vw,72px)] lg:text-[clamp(58px,5.8vw,104px)] leading-[1.14] tracking-[-0.024em] font-normal text-white">
+    <h1 className="font-spezial w-full text-center sm:text-left text-[clamp(34px,5.2vw,72px)] lg:text-[clamp(58px,5.8vw,104px)] leading-[1.14] tracking-[-0.024em] font-normal text-white">
       <span className="block">{line1}</span>
       <span className="block">
         {line2Prefix}
