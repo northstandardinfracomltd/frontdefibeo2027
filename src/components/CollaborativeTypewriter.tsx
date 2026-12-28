@@ -80,11 +80,11 @@ export const CollaborativeTypewriter: React.FC<CollaborativeTypewriterProps> = (
 
   return (
     <span className="relative inline-flex items-baseline whitespace-nowrap">
-      {/* Text wrapper with right-to-left sweeping mint squircle selection highlight */}
+      {/* Text wrapper with right-to-left sweeping yellow squircle selection highlight */}
       <span className="relative inline-block px-[2px] -mx-[2px]">
         <span
           aria-hidden="true"
-          className="defibeo-typewriter-highlight pointer-events-none absolute -inset-x-[9px] -top-[1px] -bottom-[3px] bg-[#00B88F]/38 origin-right transition-transform duration-300 ease-out"
+          className="defibeo-typewriter-highlight pointer-events-none absolute -inset-x-[9px] -top-[1px] -bottom-[3px] bg-[#f0fe68]/30 origin-right transition-transform duration-300 ease-out"
           style={{
             transform: isHighlighting ? 'scaleX(1)' : 'scaleX(0)',
             opacity: isHighlighting ? 1 : 0,
@@ -99,12 +99,12 @@ export const CollaborativeTypewriter: React.FC<CollaborativeTypewriterProps> = (
         )}
       </span>
 
-      {/* Vertical Flat Emerald Caret Bar (without 'Sam' badge) */}
+      {/* Vertical Flat Yellow Caret Bar */}
       <span
         aria-hidden="true"
         className="relative inline-block w-[3px] self-stretch select-none z-20 ml-[7px]"
       >
-        <span className="absolute left-0 top-[4px] bottom-[2px] w-[3px] rounded-full bg-[#00A682]" />
+        <span className="absolute left-0 top-[4px] bottom-[2px] w-[3px] rounded-full bg-[#f0fe68]" />
       </span>
     </span>
   );

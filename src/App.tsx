@@ -8,6 +8,7 @@ import { BookingCard } from './components/BookingCard';
 import { BrowserIllustration } from './components/BrowserIllustration';
 import { ActionModals, type ActiveModal } from './components/ActionModals';
 import { HeroTitle } from './components/HeroTitle';
+import { HeroMagentaGrainCanvas } from './components/HeroMagentaGrainCanvas';
 
 const CONSOLE_LOGIN_URL =
   'https://consoledefibeo.deroesch.com/y26m8v105DRSHdatacentersession123ABC';
@@ -55,10 +56,11 @@ export default function App() {
   return (
     <div className="min-h-screen w-full bg-white text-[#111111]">
       {/* =================================================================
-          DIV 1 / HERO : Full-width #3a0a2a background
+          DIV 1 / HERO : Full-width grainy indigo-blue velvet shader background
       ================================================================= */}
-      <section className="relative w-full bg-[#3a0a2a] text-white overflow-hidden">
-        <div className="relative w-full px-6 sm:px-10 lg:px-14 pt-6 pb-20 sm:pb-24 lg:pb-28 flex flex-col">
+      <section className="relative w-full bg-[#091659] text-white overflow-hidden">
+        <HeroMagentaGrainCanvas />
+        <div className="relative z-10 w-full px-6 sm:px-10 lg:px-14 pt-6 pb-20 sm:pb-24 lg:pb-28 flex flex-col">
           {/* Full-width Header Row (z-30: above floating cursors) */}
           <header className="relative z-30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <a
@@ -103,10 +105,10 @@ export default function App() {
                 </select>
               </div>
 
-              {/* Bouton Accès au logiciel — style primaire exact page de connexion */}
+              {/* Bouton Accès au logiciel — fond jaune #f0fe68 et texte noir #000000 */}
               <a
                 href={CONSOLE_LOGIN_URL}
-                className="defibeo-vitrine-btn-primary defibeo-vitrine-left-focusable"
+                className="defibeo-vitrine-btn-hero-cta defibeo-vitrine-left-focusable"
               >
                 <span>{t.nav.login}</span>
               </a>
@@ -266,9 +268,6 @@ export default function App() {
         >
           <div className="w-full px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-6">
             <p className="text-[11.5px] sm:text-[15px] leading-[1.38] sm:leading-[1.48] text-[#000000]">
-              <span className="font-spezial font-normal text-[#000000]">
-                Le saviez-vous?
-              </span>{' '}
               Depuis 2026, le logiciel Defibeo via Google Cloud est bénéficiaire de la certification HDS v2.0 (Hébergeur de Données de Santé) selon la base normative ISO/IEC 27001 complétée par des exigences RGPD, de souveraineté dans l&apos;espace économique européen (EEE), de traçabilité et de réversibilité.
             </p>
             <button

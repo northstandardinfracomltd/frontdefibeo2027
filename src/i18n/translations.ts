@@ -124,11 +124,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       login: 'Accès au logiciel',
     },
     hero: {
-      titleLine1: 'Logiciel Métier Leader',
+      titleLine1: 'Logiciel métier leader',
       titleLine2Prefix: 'pour ',
       titleLine2Cycling: ['la traçabilité', 'la maintenance', "l'infogérance"],
       titleLine2Suffix: ' des',
-      titleLine3: 'Défibrillateurs',
+      titleLine3: 'défibrillateurs.',
       cta: 'Réservez une présentation',
     },
     booking: {
