@@ -21,7 +21,7 @@
     <link rel="icon" type="image/png" href="https://civilprom.s3.eu-north-1.amazonaws.com/faviconicon2027defibeore.png" />
     <link rel="shortcut icon" type="image/png" href="https://civilprom.s3.eu-north-1.amazonaws.com/faviconicon2027defibeore.png" />
     <link rel="apple-touch-icon" href="https://civilprom.s3.eu-north-1.amazonaws.com/faviconicon2027defibeore.png" />
-    <link rel="preload" as="font" type="font/otf" href="https://civilprom.s3.eu-north-1.amazonaws.com/Civilprom1.otf" crossorigin />
+    <link rel="preload" as="font" type="font/otf" href="/fonts/Civilprom1.otf" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -50,6 +50,10 @@
           document.documentElement.classList.add('is-edge');
         } else {
           document.documentElement.classList.add('is-chrome');
+        }
+        if (document.fonts && typeof document.fonts.load === 'function') {
+          document.fonts.load('400 18px "DefibeoMain"');
+          document.fonts.load('400 18px "Civilprom"');
         }
       } catch (e) {}
     </script>
