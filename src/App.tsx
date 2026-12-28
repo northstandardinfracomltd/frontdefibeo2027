@@ -8,7 +8,6 @@ import { BookingCard } from './components/BookingCard';
 import { BrowserIllustration } from './components/BrowserIllustration';
 import { ActionModals, type ActiveModal } from './components/ActionModals';
 import { HeroTitle } from './components/HeroTitle';
-import { FloatingCursors } from './components/FloatingCursors';
 
 const CONSOLE_LOGIN_URL =
   'https://consoledefibeo.deroesch.com/y26m8v105DRSHdatacentersession123ABC';
@@ -59,15 +58,6 @@ export default function App() {
           DIV 1 / HERO : Full-width #3a0a2a background
       ================================================================= */}
       <section className="relative w-full bg-[#3a0a2a] text-white overflow-hidden">
-
-        {/* Roaming collaborative cursors across the full-width hero (z-20: over title, under buttons) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-        >
-          <FloatingCursors />
-        </div>
-
         <div className="relative w-full px-6 sm:px-10 lg:px-14 pt-6 pb-20 sm:pb-24 lg:pb-28 flex flex-col">
           {/* Full-width Header Row (z-30: above floating cursors) */}
           <header className="relative z-30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

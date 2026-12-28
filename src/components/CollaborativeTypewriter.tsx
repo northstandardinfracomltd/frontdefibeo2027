@@ -80,11 +80,11 @@ export const CollaborativeTypewriter: React.FC<CollaborativeTypewriterProps> = (
 
   return (
     <span className="relative inline-flex items-baseline whitespace-nowrap">
-      {/* Text wrapper with right-to-left sweeping mint selection highlight */}
+      {/* Text wrapper with right-to-left sweeping mint squircle selection highlight */}
       <span className="relative inline-block px-[2px] -mx-[2px]">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-[3px] top-[3px] bottom-[1px] rounded-[4px] bg-[#00B88F]/38 origin-right transition-transform duration-300 ease-out"
+          className="defibeo-typewriter-highlight pointer-events-none absolute -inset-x-[9px] -top-[1px] -bottom-[3px] bg-[#00B88F]/38 origin-right transition-transform duration-300 ease-out"
           style={{
             transform: isHighlighting ? 'scaleX(1)' : 'scaleX(0)',
             opacity: isHighlighting ? 1 : 0,
@@ -99,24 +99,12 @@ export const CollaborativeTypewriter: React.FC<CollaborativeTypewriterProps> = (
         )}
       </span>
 
-      {/* Collaborative Editor Flat Emerald Caret + Squircle "Sam" Badge */}
+      {/* Vertical Flat Emerald Caret Bar (without 'Sam' badge) */}
       <span
         aria-hidden="true"
-        className="relative inline-block w-[3px] self-stretch select-none z-20 ml-[1px]"
+        className="relative inline-block w-[3px] self-stretch select-none z-20 ml-[7px]"
       >
-        {/* Vertical flat emerald cursor bar */}
-        <span className="absolute left-0 top-[3px] h-[calc(100%+18px)] w-[3px] rounded-t-full bg-[#00A682]" />
-
-        {/* Flat solid emerald squircle "Sam" badge sized to text width */}
-        <span
-          className="defibeo-cursor-badge absolute left-0 top-[calc(100%+2px)] px-2 py-[5px] text-[16px] font-sans font-medium tracking-[0.01em] text-white leading-none whitespace-nowrap"
-          style={{
-            backgroundColor: '#00A682',
-            boxShadow: '0 2px 6px rgba(15, 23, 42, 0.15)',
-          }}
-        >
-          {label}
-        </span>
+        <span className="absolute left-0 top-[4px] bottom-[2px] w-[3px] rounded-full bg-[#00A682]" />
       </span>
     </span>
   );

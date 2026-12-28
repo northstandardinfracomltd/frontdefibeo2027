@@ -296,6 +296,10 @@ html.is-edge [style*="font-weight:100"] {
   border-radius: 10px;
 }
 
+.defibeo-typewriter-highlight {
+  border-radius: 12px;
+}
+
 /* Coins Squircle natifs (fallback border-radius si non supporté) */
 @supports (corner-shape: squircle) {
   .defibeo-vitrine-btn-primary,
@@ -317,6 +321,10 @@ html.is-edge [style*="font-weight:100"] {
   }
   .defibeo-cursor-badge {
     border-radius: 16px !important;
+    corner-shape: squircle !important;
+  }
+  .defibeo-typewriter-highlight {
+    border-radius: 20px !important;
     corner-shape: squircle !important;
   }
 }
