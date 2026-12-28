@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   LANGUAGE_OPTIONS,
   TRANSLATIONS,
@@ -22,6 +22,8 @@ export default function App() {
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [showHdsBanner, setShowHdsBanner] = useState(true);
+  const [showMobileHdsBanner, setShowMobileHdsBanner] = useState(false);
+  const copilotSectionRef = useRef<HTMLElement | null>(null);
 
   const t = TRANSLATIONS[lang];
   const currentLangOption =
@@ -51,6 +53,32 @@ export default function App() {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [isBookingOpen]);
+
+  useEffect(() => {
+    if (showMobileHdsBanner) return;
+
+    const updateMobileBannerVisibility = () => {
+      const section = copilotSectionRef.current;
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const reachedBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 24;
+      const passedCopilot =
+        rect.bottom <= window.innerHeight * 0.25 || (reachedBottom && rect.top < 0);
+      if (passedCopilot) {
+        setShowMobileHdsBanner(true);
+      }
+    };
+
+    updateMobileBannerVisibility();
+    window.addEventListener('scroll', updateMobileBannerVisibility, { passive: true });
+    window.addEventListener('resize', updateMobileBannerVisibility, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateMobileBannerVisibility);
+      window.removeEventListener('resize', updateMobileBannerVisibility);
+    };
+  }, [showMobileHdsBanner]);
 
   return (
     <div className="min-h-screen w-full bg-white text-[#111111]">
@@ -135,7 +163,10 @@ export default function App() {
       {/* =================================================================
           DIV 2 : Left image + Right bright yellow content block (#f0fe68)
       ================================================================= */}
-      <section className="w-full grid grid-cols-1 md:grid-cols-[35.5%_64.5%] items-stretch">
+      <section
+        ref={copilotSectionRef}
+        className="w-full grid grid-cols-1 md:grid-cols-[35.5%_64.5%] items-stretch"
+      >
         <div className="relative min-h-[260px] md:min-h-[360px] bg-[#1A3410] overflow-hidden">
           <img
             src={ASSETS.div2Left}
@@ -210,7 +241,7 @@ export default function App() {
               href="http://deroesch.com/product/bylaw/2027/terms"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[18px] text-[#2b50f5] hover:text-[#2244de] no-underline transition-colors cursor-pointer"
+              className="text-[15px] sm:text-[18px] text-[#2b50f5] hover:text-[#2244de] no-underline transition-colors cursor-pointer"
             >
               {t.footer.terms}
             </a>
@@ -218,7 +249,7 @@ export default function App() {
               href="http://deroesch.com/product/bylaw/2027/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[18px] text-[#2b50f5] hover:text-[#2244de] no-underline transition-colors cursor-pointer"
+              className="text-[15px] sm:text-[18px] text-[#2b50f5] hover:text-[#2244de] no-underline transition-colors cursor-pointer"
             >
               {t.footer.privacy}
             </a>
@@ -256,7 +287,11 @@ export default function App() {
       {showHdsBanner && (
         <aside
           aria-label="Certification HDS v2.0"
-          className="fixed inset-x-0 bottom-0 z-40 bg-white shadow-[0_-8px_28px_rgba(15,23,42,0.08)]"
+          className={`fixed inset-x-0 bottom-0 z-40 bg-white shadow-[0_-8px_28px_rgba(15,23,42,0.08)] transition-all duration-300 ease-out sm:translate-y-0 sm:opacity-100 sm:pointer-events-auto ${
+            showMobileHdsBanner
+              ? 'translate-y-0 opacity-100 pointer-events-auto'
+              : 'translate-y-full opacity-0 pointer-events-none'
+          }`}
         >
           <div className="w-full px-4 sm:px-8 lg:px-12 py-3 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-6">
             <p className="text-[13.5px] sm:text-[15px] leading-[1.42] sm:leading-[1.48] text-[#000000]">
