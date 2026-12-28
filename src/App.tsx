@@ -8,7 +8,6 @@ import { BookingCard } from './components/BookingCard';
 import { BrowserIllustration } from './components/BrowserIllustration';
 import { ActionModals, type ActiveModal } from './components/ActionModals';
 import { HeroTitle } from './components/HeroTitle';
-import { HeroMagentaGrainCanvas } from './components/HeroMagentaGrainCanvas';
 
 const CONSOLE_LOGIN_URL =
   'https://consoledefibeo.deroesch.com/y26m8v105DRSHdatacentersession123ABC';
@@ -56,10 +55,9 @@ export default function App() {
   return (
     <div className="min-h-screen w-full bg-white text-[#111111]">
       {/* =================================================================
-          DIV 1 / HERO : Full-width grainy indigo-blue velvet shader background
+          DIV 1 / HERO : Full-width solid rgb(55, 91, 255) background
       ================================================================= */}
-      <section className="relative w-full bg-[#091659] text-white overflow-hidden">
-        <HeroMagentaGrainCanvas />
+      <section className="relative w-full bg-[rgb(55,91,255)] text-white overflow-hidden">
         <div className="relative z-10 w-full px-6 sm:px-10 lg:px-14 pt-6 pb-20 sm:pb-24 lg:pb-28 flex flex-col">
           {/* Full-width Header Row (z-30: above floating cursors) */}
           <header className="relative z-30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -205,7 +203,7 @@ export default function App() {
       <footer className="w-full bg-white border-t border-[#E5E7EB] py-10">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-[18px] leading-[1.45]">
           <p className="text-[15px] text-[#000000]">
-            © 2026 Defibeo. Une solution éditée par Deroesch. Tous droits réservés. Glasgow, G2 7JS, United Kingdom.
+            © 2027 Defibeo. Une solution éditée par Deroesch. Tous droits réservés. Glasgow, G2 7JS, United Kingdom.
           </p>
           <div className="flex flex-wrap items-center gap-7 shrink-0">
             <a
@@ -269,7 +267,7 @@ export default function App() {
               onClick={() => setShowHdsBanner(false)}
               className="defibeo-vitrine-btn-primary defibeo-vitrine-left-focusable shrink-0 w-full sm:w-auto sm:self-center"
             >
-              <span>Fermer</span>
+              <span>Masquer</span>
             </button>
           </div>
         </aside>

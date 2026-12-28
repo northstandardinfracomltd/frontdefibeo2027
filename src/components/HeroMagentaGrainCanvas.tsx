@@ -100,30 +100,32 @@ void main() {
   );
 
   float field = fbm(p * 0.95 + r * 0.88);
-  // Subtle compositional bias matching reference: deeper velvet plum pools upper-left/top, luminous orchid billows lower-left & right
-  float composition = (0.5 - uv.y) * 0.28 + (uv.x - 0.35) * 0.14;
-  float v = clamp(field * 0.62 + 0.50 + composition + gFine * 0.14, 0.0, 1.0);
+  // Soft, low-contrast compositional bias keeping readability high across the entire hero
+  float composition = (0.5 - uv.y) * 0.18 + (uv.x - 0.35) * 0.09;
+  float v = clamp(field * 0.44 + 0.44 + composition + gFine * 0.10, 0.0, 1.0);
 
   // Palette in requested deep indigo & electric royal blue tones (#1D0245, #091659, #1A2F9B, #375BFF)
+  // Tamed contrast so white typography maintains strong WCAG contrast everywhere
   vec3 cDeepIndigo   = vec3(0.114, 0.008, 0.271); // #1D0245
   vec3 cMidnightNavy = vec3(0.035, 0.086, 0.349); // #091659
   vec3 cRoyalCobalt  = vec3(0.102, 0.184, 0.608); // #1A2F9B
   vec3 cElectricBlue = vec3(0.216, 0.357, 1.000); // #375BFF
-  vec3 cFrostedGlow  = vec3(0.475, 0.580, 1.000); // luminous crest derived from #375BFF
 
-  vec3 col = mix(cDeepIndigo, cMidnightNavy, smoothstep(0.06, 0.30, v));
-  col = mix(col, cRoyalCobalt, smoothstep(0.26, 0.54, v));
-  col = mix(col, cElectricBlue, smoothstep(0.50, 0.78, v));
-  col = mix(col, cFrostedGlow, smoothstep(0.79, 0.99, v));
+  vec3 col = mix(cDeepIndigo, cMidnightNavy, smoothstep(0.05, 0.32, v));
+  col = mix(col, cRoyalCobalt, smoothstep(0.28, 0.62, v));
+  col = mix(col, cElectricBlue, smoothstep(0.58, 0.96, v) * 0.62);
 
-  // Crisp stippled film-grain luminosity texture matching the tactile print finish
-  float microGrain = (hash12(px * 1.0 + vec2(13.1, 7.9)) - 0.5) * 0.145;
-  float coarseSpeck = (hash12(floor(px * 0.5) + vec2(5.3, 19.7)) - 0.5) * 0.055;
+  // Gentle low-contrast tonal cohesion toward deep midnight indigo for text legibility
+  col = mix(col, vec3(0.062, 0.105, 0.395), 0.22);
+
+  // Fine, softer stippled film-grain texture that stays tactile without competing with white copy
+  float microGrain = (hash12(px * 1.0 + vec2(13.1, 7.9)) - 0.5) * 0.095;
+  float coarseSpeck = (hash12(floor(px * 0.5) + vec2(5.3, 19.7)) - 0.5) * 0.035;
   col += (microGrain + coarseSpeck) * vec3(0.86, 0.94, 1.12);
 
-  // Subtle deep indigo readability vignette behind upper-left header & title
-  float topLeftShade = smoothstep(0.0, 0.72, length((uv - vec2(0.28, 0.62)) * vec2(1.0, 1.25)));
-  col = mix(col * 0.86, col, 0.35 + 0.65 * topLeftShade);
+  // Subtle deep indigo readability shading behind headline region
+  float topLeftShade = smoothstep(0.0, 0.78, length((uv - vec2(0.32, 0.58)) * vec2(1.0, 1.25)));
+  col = mix(col * 0.84, col, 0.30 + 0.70 * topLeftShade);
 
   fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
@@ -214,26 +216,26 @@ void main() {
   );
 
   float field = fbm(p * 0.95 + r * 0.88);
-  float composition = (0.5 - uv.y) * 0.28 + (uv.x - 0.35) * 0.14;
-  float v = clamp(field * 0.62 + 0.50 + composition + gFine * 0.14, 0.0, 1.0);
+  float composition = (0.5 - uv.y) * 0.18 + (uv.x - 0.35) * 0.09;
+  float v = clamp(field * 0.44 + 0.44 + composition + gFine * 0.10, 0.0, 1.0);
 
   vec3 cDeepIndigo   = vec3(0.114, 0.008, 0.271);
   vec3 cMidnightNavy = vec3(0.035, 0.086, 0.349);
   vec3 cRoyalCobalt  = vec3(0.102, 0.184, 0.608);
   vec3 cElectricBlue = vec3(0.216, 0.357, 1.000);
-  vec3 cFrostedGlow  = vec3(0.475, 0.580, 1.000);
 
-  vec3 col = mix(cDeepIndigo, cMidnightNavy, smoothstep(0.06, 0.30, v));
-  col = mix(col, cRoyalCobalt, smoothstep(0.26, 0.54, v));
-  col = mix(col, cElectricBlue, smoothstep(0.50, 0.78, v));
-  col = mix(col, cFrostedGlow, smoothstep(0.79, 0.99, v));
+  vec3 col = mix(cDeepIndigo, cMidnightNavy, smoothstep(0.05, 0.32, v));
+  col = mix(col, cRoyalCobalt, smoothstep(0.28, 0.62, v));
+  col = mix(col, cElectricBlue, smoothstep(0.58, 0.96, v) * 0.62);
 
-  float microGrain = (hash12(px * 1.0 + vec2(13.1, 7.9)) - 0.5) * 0.145;
-  float coarseSpeck = (hash12(floor(px * 0.5) + vec2(5.3, 19.7)) - 0.5) * 0.055;
+  col = mix(col, vec3(0.062, 0.105, 0.395), 0.22);
+
+  float microGrain = (hash12(px * 1.0 + vec2(13.1, 7.9)) - 0.5) * 0.095;
+  float coarseSpeck = (hash12(floor(px * 0.5) + vec2(5.3, 19.7)) - 0.5) * 0.035;
   col += (microGrain + coarseSpeck) * vec3(0.86, 0.94, 1.12);
 
-  float topLeftShade = smoothstep(0.0, 0.72, length((uv - vec2(0.28, 0.62)) * vec2(1.0, 1.25)));
-  col = mix(col * 0.86, col, 0.35 + 0.65 * topLeftShade);
+  float topLeftShade = smoothstep(0.0, 0.78, length((uv - vec2(0.32, 0.58)) * vec2(1.0, 1.25)));
+  col = mix(col * 0.84, col, 0.30 + 0.70 * topLeftShade);
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }

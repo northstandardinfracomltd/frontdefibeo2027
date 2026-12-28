@@ -113,17 +113,15 @@ html.is-edge [style*="font-weight:100"] {
 
 .defibeo-vitrine-btn-lang {
   position: relative;
-  background: rgba(9, 22, 89, 0.42);
-  background-color: rgba(9, 22, 89, 0.42);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #f0f4ff;
+  background: #4d6dff;
+  background-color: #4d6dff;
+  color: #ffffff;
   border-radius: 14px;
   font-size: 18px;
   height: 45px;
   padding: 9px 18px;
   box-sizing: border-box;
-  border: 0.75px solid rgba(255, 255, 255, 0.14);
+  border: none;
   box-shadow: none;
   cursor: pointer;
   display: inline-flex;
@@ -133,18 +131,17 @@ html.is-edge [style*="font-weight:100"] {
   white-space: nowrap;
   user-select: none;
   -webkit-user-select: none;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
 }
 
 .defibeo-vitrine-btn-lang:hover {
-  background: rgba(9, 22, 89, 0.58);
-  background-color: rgba(9, 22, 89, 0.58);
-  border-color: rgba(255, 255, 255, 0.24);
+  background: #5c7aff;
+  background-color: #5c7aff;
   color: #ffffff;
   box-shadow: none;
 }
 
-/* Boutons Hero "Accès au logiciel" & "Réservez une présentation" (jaune #f0fe68, texte #000000) */
+/* Boutons Hero "Connexion" & "Réservez une présentation" (#1D0245, texte #ffffff) */
 .defibeo-vitrine-btn-hero-cta,
 .defibeo-vitrine-btn-hero-cta span {
   font-family: "DefibeoMain", "Civilprom", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
@@ -152,9 +149,9 @@ html.is-edge [style*="font-weight:100"] {
 
 .defibeo-vitrine-btn-hero-cta {
   position: relative;
-  background: #f0fe68;
-  background-color: #f0fe68;
-  color: #000000;
+  background: #1d0245;
+  background-color: #1d0245;
+  color: #ffffff;
   border-radius: 14px;
   font-size: 18px;
   height: 45px;
@@ -175,8 +172,8 @@ html.is-edge [style*="font-weight:100"] {
 }
 
 .defibeo-vitrine-btn-hero-cta:hover {
-  background: #e4f352;
-  background-color: #e4f352;
+  background: #140132;
+  background-color: #140132;
   box-shadow: none;
 }
 
