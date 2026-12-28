@@ -123,7 +123,7 @@ html.is-edge [style*="font-weight:100"] {
   height: 45px;
   padding: 9px 18px;
   box-sizing: border-box;
-  border: none;
+  border: 0.75px solid rgba(255, 255, 255, 0.14);
   box-shadow: none;
   cursor: pointer;
   display: inline-flex;
@@ -133,12 +133,13 @@ html.is-edge [style*="font-weight:100"] {
   white-space: nowrap;
   user-select: none;
   -webkit-user-select: none;
-  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease;
 }
 
 .defibeo-vitrine-btn-lang:hover {
   background: rgba(9, 22, 89, 0.58);
   background-color: rgba(9, 22, 89, 0.58);
+  border-color: rgba(255, 255, 255, 0.24);
   color: #ffffff;
   box-shadow: none;
 }
@@ -221,13 +222,13 @@ html.is-edge [style*="font-weight:100"] {
   box-shadow: none;
 }
 
-/* Bouton Secondaire clair flat (créneaux / actions secondaires sur fond blanc) */
+/* Bouton Secondaire clair flat (créneaux / bouton Retour — identique aux dates cliquables) */
 .btn-defibeo-flat-light {
   font-family: "DefibeoMain", "Civilprom", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   position: relative;
-  background: #eef2fb;
-  background-color: #eef2fb;
-  color: #132556;
+  background: #DCE8FF;
+  background-color: #DCE8FF;
+  color: #1D4ED8;
   border-radius: 14px;
   font-size: 18px;
   min-height: 45px;
@@ -247,17 +248,22 @@ html.is-edge [style*="font-weight:100"] {
 }
 
 .btn-defibeo-flat-light:hover {
-  background: #dfe7fa;
-  background-color: #dfe7fa;
-  color: #2b50f5;
+  background: #C6DBFF;
+  background-color: #C6DBFF;
+  color: #1D4ED8;
   box-shadow: none;
 }
 
-/* Bouton icône circulaire flat (flèches mois du calendrier) */
+.btn-defibeo-flat-light:active {
+  background: #B5D0FF;
+  background-color: #B5D0FF;
+}
+
+/* Bouton icône circulaire flat (fermeture & flèches mois du calendrier — identique aux dates cliquables) */
 .btn-defibeo-flat-icon {
-  background: #eef2fb;
-  background-color: #eef2fb;
-  color: #132556;
+  background: #DCE8FF;
+  background-color: #DCE8FF;
+  color: #1D4ED8;
   border: none;
   box-shadow: none;
   cursor: pointer;
@@ -265,9 +271,14 @@ html.is-edge [style*="font-weight:100"] {
 }
 
 .btn-defibeo-flat-icon:hover:not(:disabled) {
-  background: #dfe7fa;
-  background-color: #dfe7fa;
-  color: #2b50f5;
+  background: #C6DBFF;
+  background-color: #C6DBFF;
+  color: #1D4ED8;
+}
+
+.btn-defibeo-flat-icon:active:not(:disabled) {
+  background: #B5D0FF;
+  background-color: #B5D0FF;
 }
 
 /* Options lisibles pour les <select> natifs superposés en opacity: 0 */

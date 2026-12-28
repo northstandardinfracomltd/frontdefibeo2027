@@ -22,11 +22,7 @@ export interface TranslationContent {
     login: string;
   };
   hero: {
-    titleLine1: string;
-    titleLine2Prefix: string;
-    titleLine2Cycling: string[];
-    titleLine2Suffix: string;
-    titleLine3: string;
+    title: string;
     cta: string;
   };
   booking: {
@@ -121,21 +117,17 @@ export interface TranslationContent {
 export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
   FR: {
     nav: {
-      login: 'Accès au logiciel',
+      login: 'Connexion',
     },
     hero: {
-      titleLine1: 'Logiciel métier leader',
-      titleLine2Prefix: 'pour ',
-      titleLine2Cycling: ['la traçabilité', 'la maintenance', "l'infogérance"],
-      titleLine2Suffix: ' des',
-      titleLine3: 'défibrillateurs.',
+      title: "Logiciel métier leader pour l'infogérance, la maintenance, et la traçabilité des défibrillateurs.",
       cta: 'Réservez une présentation',
     },
     booking: {
       topLine1: 'Créons votre environnement.',
       topLine2: 'Et débutez sous 24h.',
       reserveLine1: 'Réservez',
-      reserveLine2: 'Un Appel',
+      reserveLine2: 'votre appel.',
       description: 'Une présentation personnalisée du logiciel en écran partagé.',
       duration: '30 min',
       platform: 'Google Meet',
@@ -233,21 +225,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
   },
   ENG: {
     nav: {
-      login: 'Software access',
+      login: 'Sign in',
     },
     hero: {
-      titleLine1: 'Leading specialized software',
-      titleLine2Prefix: 'for ',
-      titleLine2Cycling: ['traceability', 'maintenance', 'managed care'],
-      titleLine2Suffix: ' of',
-      titleLine3: 'defibrillators',
+      title: 'Leading specialized software for managed care, maintenance, and traceability of defibrillators.',
       cta: 'Book a presentation',
     },
     booking: {
       topLine1: 'Let’s set up your workspace.',
       topLine2: 'And launch within 24h.',
       reserveLine1: 'Book',
-      reserveLine2: 'A Call',
+      reserveLine2: 'your call.',
       description: 'A tailored walkthrough of the platform over screen share.',
       duration: '30 min',
       platform: 'Google Meet',
@@ -345,21 +333,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
   },
   DE: {
     nav: {
-      login: 'Software-Zugang',
+      login: 'Anmelden',
     },
     hero: {
-      titleLine1: 'Führende Fachsoftware',
-      titleLine2Prefix: 'für ',
-      titleLine2Cycling: ['Rückverfolgbarkeit', 'Wartung', 'Betriebsführung'],
-      titleLine2Suffix: '',
-      titleLine3: 'von Defibrillatoren',
+      title: 'Führende Fachsoftware für Betriebsführung, Wartung und Rückverfolgbarkeit von Defibrillatoren.',
       cta: 'Präsentation buchen',
     },
     booking: {
       topLine1: 'Wir richten Ihre Umgebung ein.',
       topLine2: 'Startbereit in 24 Stunden.',
-      reserveLine1: 'Termin',
-      reserveLine2: 'Buchen',
+      reserveLine1: 'Buchen Sie',
+      reserveLine2: 'Ihren Termin.',
       description: 'Eine persönliche Software-Vorstellung per Bildschirmfreigabe.',
       duration: '30 Min',
       platform: 'Google Meet',
@@ -457,21 +441,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
   },
   NL: {
     nav: {
-      login: 'Toegang tot software',
+      login: 'Inloggen',
     },
     hero: {
-      titleLine1: 'Toonaangevende software',
-      titleLine2Prefix: 'voor ',
-      titleLine2Cycling: ['traceerbaarheid', 'onderhoud', 'beheer'],
-      titleLine2Suffix: ' van',
-      titleLine3: 'defibrillatoren',
+      title: 'Toonaangevende software voor beheer, onderhoud en traceerbaarheid van defibrillatoren.',
       cta: 'Plan een presentatie',
     },
     booking: {
       topLine1: 'Wij bouwen uw omgeving.',
       topLine2: 'Start binnen 24 uur.',
       reserveLine1: 'Plan',
-      reserveLine2: 'Een Gesprek',
+      reserveLine2: 'uw gesprek.',
       description: 'Een persoonlijke presentatie van de software via schermdeling.',
       duration: '30 min',
       platform: 'Google Meet',
@@ -569,21 +549,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
   },
   ES: {
     nav: {
-      login: 'Acceso al software',
+      login: 'Iniciar sesión',
     },
     hero: {
-      titleLine1: 'Software líder del sector',
-      titleLine2Prefix: 'para ',
-      titleLine2Cycling: ['la trazabilidad', 'el mantenimiento', 'la gestión'],
-      titleLine2Suffix: ' de',
-      titleLine3: 'desfibriladores',
+      title: 'Software líder del sector para la gestión, el mantenimiento y la trazabilidad de desfibriladores.',
       cta: 'Reserve una presentación',
     },
     booking: {
       topLine1: 'Creamos su entorno.',
       topLine2: 'Y comience en 24h.',
       reserveLine1: 'Reserve',
-      reserveLine2: 'Una Llamada',
+      reserveLine2: 'su llamada.',
       description: 'Una presentación personalizada del software en pantalla compartida.',
       duration: '30 min',
       platform: 'Google Meet',
@@ -681,21 +657,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
   },
   PT: {
     nav: {
-      login: 'Acesso ao software',
+      login: 'Entrar',
     },
     hero: {
-      titleLine1: 'Software líder do setor',
-      titleLine2Prefix: 'para ',
-      titleLine2Cycling: ['rastreabilidade', 'manutenção', 'gestão'],
-      titleLine2Suffix: ' de',
-      titleLine3: 'desfibrilhadores',
+      title: 'Software líder do setor para gestão, manutenção e rastreabilidade de desfibrilhadores.',
       cta: 'Agende uma apresentação',
     },
     booking: {
       topLine1: 'Criamos o seu ambiente.',
       topLine2: 'E comece em 24h.',
       reserveLine1: 'Agende',
-      reserveLine2: 'Uma Chamada',
+      reserveLine2: 'a sua chamada.',
       description: 'Uma apresentação personalizada do software com partilha de ecrã.',
       duration: '30 min',
       platform: 'Google Meet',

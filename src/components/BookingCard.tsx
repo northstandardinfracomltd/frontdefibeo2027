@@ -252,17 +252,17 @@ export const BookingCard: React.FC<BookingCardProps> = ({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[16px] text-[#374151]">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[16px] text-[#000000]">
           <div className="inline-flex items-center gap-2 min-h-[44px]">
-            <Clock className="w-[18px] h-[18px] text-[#6B7280] shrink-0" strokeWidth={1.8} />
+            <Clock className="w-[18px] h-[18px] text-[#000000] shrink-0" strokeWidth={1.8} />
             <span>1 h</span>
           </div>
           <div className="inline-flex items-center gap-2 min-h-[44px]">
-            <Video className="w-[18px] h-[18px] text-[#6B7280] shrink-0" strokeWidth={1.8} />
+            <Video className="w-[18px] h-[18px] text-[#000000] shrink-0" strokeWidth={1.8} />
             <span>{t.platform}</span>
           </div>
           <div className="inline-flex items-center gap-2 min-h-[44px]">
-            <Globe className="w-[18px] h-[18px] text-[#6B7280] shrink-0" strokeWidth={1.8} />
+            <Globe className="w-[18px] h-[18px] text-[#000000] shrink-0" strokeWidth={1.8} />
             <span>GMT+1 Paris</span>
           </div>
         </div>

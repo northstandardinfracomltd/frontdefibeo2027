@@ -118,13 +118,7 @@ export default function App() {
           {/* Full-width Big Title (z-10: below floating cursors) & Primary CTA (z-30: above floating cursors) */}
           <div className="w-full mt-16 sm:mt-20 lg:mt-24">
             <div className="relative z-10">
-              <HeroTitle
-                line1={t.hero.titleLine1}
-                line2Prefix={t.hero.titleLine2Prefix}
-                line2Cycling={t.hero.titleLine2Cycling}
-                line2Suffix={t.hero.titleLine2Suffix}
-                line3={t.hero.titleLine3}
-              />
+              <HeroTitle title={t.hero.title} />
             </div>
 
             <div className="relative z-30 mt-10 sm:mt-12 flex justify-center sm:block">
@@ -215,7 +209,7 @@ export default function App() {
           </p>
           <div className="flex flex-wrap items-center gap-7 shrink-0">
             <a
-              href="https://defibeo.com/termsofuse"
+              href="http://deroesch.com/product/bylaw/2027/terms"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[18px] text-[#2b50f5] hover:text-[#2244de] no-underline transition-colors cursor-pointer"
@@ -223,7 +217,7 @@ export default function App() {
               {t.footer.terms}
             </a>
             <a
-              href="https://defibeo.com/privacypolicy"
+              href="http://deroesch.com/product/bylaw/2027/privacy"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[18px] text-[#2b50f5] hover:text-[#2244de] no-underline transition-colors cursor-pointer"
@@ -264,7 +258,7 @@ export default function App() {
       {showHdsBanner && (
         <aside
           aria-label="Certification HDS v2.0"
-          className="fixed inset-x-0 bottom-0 z-40 bg-white border-t border-[#E5E7EB] shadow-[0_-8px_28px_rgba(15,23,42,0.08)]"
+          className="fixed inset-x-0 bottom-0 z-40 bg-white shadow-[0_-8px_28px_rgba(15,23,42,0.08)]"
         >
           <div className="w-full px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-6">
             <p className="text-[11.5px] sm:text-[15px] leading-[1.38] sm:leading-[1.48] text-[#000000]">
