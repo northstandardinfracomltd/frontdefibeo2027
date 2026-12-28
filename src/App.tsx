@@ -260,14 +260,14 @@ export default function App() {
           aria-label="Certification HDS v2.0"
           className="fixed inset-x-0 bottom-0 z-40 bg-white shadow-[0_-8px_28px_rgba(15,23,42,0.08)]"
         >
-          <div className="w-full px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-6">
-            <p className="text-[11.5px] sm:text-[15px] leading-[1.38] sm:leading-[1.48] text-[#000000]">
-              Depuis 2026, le logiciel Defibeo via Google Cloud est bénéficiaire de la certification HDS v2.0 (Hébergeur de Données de Santé) selon la base normative ISO/IEC 27001 complétée par des exigences RGPD, de souveraineté dans l&apos;espace économique européen (EEE), de traçabilité et de réversibilité.
+          <div className="w-full px-4 sm:px-8 lg:px-12 py-3 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-6">
+            <p className="text-[13.5px] sm:text-[15px] leading-[1.42] sm:leading-[1.48] text-[#000000]">
+              Depuis 2026, le logiciel Defibeo via Google Cloud est bénéficiaire de la certification HDS v2.0 (Hébergeur de Données de Santé) selon la base normative ISO/IEC 27001 complétée par des exigences RGPD, de souveraineté dans l&apos;espace économique européen (EEE), de traçabilité et de réversibilité. Autres certifications connexes du logiciel Defibeo: WCAG 2.2 (depuis 2019), GDPR (depuis 2022), Data Privacy Framework (depuis 2022), Cyber Essentials &amp; Cyber Essentials Plus (depuis 2023), conforme ISO 27001 via UKAS et SOC 2 (depuis 2024), UK GDPR et ISO 27701, et Digital Trust Label (score 33/35 Q1 2026 par SGS).
             </p>
             <button
               type="button"
               onClick={() => setShowHdsBanner(false)}
-              className="defibeo-vitrine-btn-primary defibeo-vitrine-left-focusable shrink-0 self-end sm:self-center !h-[36px] sm:!h-[45px] !text-[14px] sm:!text-[18px] !px-4 sm:!px-[18px]"
+              className="defibeo-vitrine-btn-primary defibeo-vitrine-left-focusable shrink-0 w-full sm:w-auto sm:self-center"
             >
               <span>Fermer</span>
             </button>

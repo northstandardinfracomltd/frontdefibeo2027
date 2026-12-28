@@ -6,7 +6,7 @@ interface HeroTitleProps {
 
 export const HeroTitle: React.FC<HeroTitleProps> = ({ title }) => {
   return (
-    <h1 className="font-spezial w-full max-w-[1200px] text-left text-[clamp(35px,9.2vw,48px)] sm:text-[clamp(42px,5.2vw,58px)] lg:text-[clamp(46px,4.5vw,76px)] leading-[1.28] sm:leading-[1.18] lg:leading-[1.13] tracking-[-0.024em] font-normal text-white">
+    <h1 className="font-spezial w-full text-left text-[30px] sm:text-[clamp(44px,5.4vw,64px)] lg:text-[clamp(58px,5.6vw,96px)] leading-[1.24] sm:leading-[1.18] lg:leading-[1.11] tracking-[-0.024em] font-normal text-white">
       {title}
     </h1>
   );
