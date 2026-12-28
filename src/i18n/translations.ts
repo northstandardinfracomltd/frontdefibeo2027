@@ -120,7 +120,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       login: 'Connexion',
     },
     hero: {
-      title: "Logiciel métier leader pour l'infogérance, la maintenance, et la traçabilité des défibrillateurs.",
+      title: "Logiciel métier leader pour l'infogérance, la maintenance et la traçabilité des défibrillateurs.",
       cta: 'Réservez une présentation',
     },
     booking: {

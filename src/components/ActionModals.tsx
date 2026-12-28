@@ -218,7 +218,7 @@ export const ActionModals: React.FC<ActionModalsProps> = ({
                   resetAndClose();
                   onJumpToBooking();
                 }}
-                className="w-full text-center text-[12.5px] text-[#4F46E5] hover:underline pt-1 cursor-pointer"
+                className="w-full text-center text-[18px] text-[#4F46E5] hover:underline pt-1 cursor-pointer"
               >
                 {t.orBookCall}
               </button>
