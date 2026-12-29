@@ -234,7 +234,7 @@ export default function App() {
       <footer className="w-full bg-white border-t border-[#E5E7EB] py-10">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-[18px] leading-[1.45]">
           <p className="text-[15px] text-[#000000]">
-            © 2027 Defibeo. Une solution éditée par Deroesch. Tous droits réservés. Glasgow, G2 7JS, United Kingdom.
+            © 2027 Defibeo. Une solution éditée par Deroesch. Tous droits réservés. London WC2H 9JQ, United Kingdom.
           </p>
           <div className="flex flex-wrap items-center gap-7 shrink-0">
             <a
