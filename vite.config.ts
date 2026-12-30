@@ -30,6 +30,11 @@ export default defineConfig(() => {
           const notFoundHtml = path.resolve(distDir, '404.html');
           if (fs.existsSync(indexHtml)) {
             fs.copyFileSync(indexHtml, notFoundHtml);
+            for (const route of ['terms', 'privacy']) {
+              const routeDir = path.resolve(distDir, route);
+              fs.mkdirSync(routeDir, {recursive: true});
+              fs.copyFileSync(indexHtml, path.resolve(routeDir, 'index.html'));
+            }
           }
         },
       },

@@ -17,13 +17,74 @@ const ASSETS = {
   div2Left: 'https://civilprom.s3.eu-north-1.amazonaws.com/defibeologicielgmaofsminfoegrandedefibrillateurs.jpeg',
 };
 
+const LANG_TO_SLUG: Record<LanguageCode, string> = {
+  FR: 'fr',
+  ENG: 'en',
+  DE: 'de',
+  NL: 'nl',
+  ES: 'es',
+  PT: 'pt',
+};
+
+const SLUG_TO_LANG: Record<string, LanguageCode> = {
+  fr: 'FR',
+  en: 'ENG',
+  eng: 'ENG',
+  de: 'DE',
+  nl: 'NL',
+  es: 'ES',
+  pt: 'PT',
+};
+
+function getLanguageFromHash(): LanguageCode {
+  if (typeof window === 'undefined') return 'FR';
+  const rawSlug = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+  return SLUG_TO_LANG[rawSlug] ?? 'FR';
+}
+
+function getNormalizedPath(): string {
+  if (typeof window === 'undefined') return '/';
+  const cleaned = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  return cleaned || '/';
+}
+
 export default function App() {
-  const [lang, setLang] = useState<LanguageCode>('FR');
+  const [pathname, setPathname] = useState<string>(() => getNormalizedPath());
+  const [lang, setLang] = useState<LanguageCode>(() => getLanguageFromHash());
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [showHdsBanner, setShowHdsBanner] = useState(true);
   const [showMobileHdsBanner, setShowMobileHdsBanner] = useState(false);
   const copilotSectionRef = useRef<HTMLElement | null>(null);
+
+  const handleLanguageChange = (nextLang: LanguageCode) => {
+    setLang(nextLang);
+    if (typeof window !== 'undefined') {
+      const slug = LANG_TO_SLUG[nextLang];
+      const basePath = window.location.pathname || '/';
+      window.history.replaceState(null, '', `${basePath}#${slug}`);
+    }
+  };
+
+  useEffect(() => {
+    const syncFromLocation = () => {
+      setPathname(getNormalizedPath());
+      const rawSlug = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+      if (rawSlug && SLUG_TO_LANG[rawSlug]) {
+        setLang(SLUG_TO_LANG[rawSlug]);
+      }
+    };
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = LANG_TO_SLUG[lang];
+  }, [lang]);
 
   const t = TRANSLATIONS[lang];
   const currentLangOption =
@@ -80,6 +141,17 @@ export default function App() {
     };
   }, [showMobileHdsBanner]);
 
+  if (pathname === '/terms' || pathname === '/privacy') {
+    return (
+      <div
+        className="min-h-screen w-full bg-white text-[#000000] p-2 text-[15px] leading-normal"
+        style={{ fontFamily: 'Times, "Times New Roman", serif' }}
+      >
+        Loading Error, please try later.
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen w-full bg-white text-[#111111]">
       {/* =================================================================
@@ -90,7 +162,11 @@ export default function App() {
           {/* Full-width Header Row (z-30: above floating cursors) */}
           <header className="relative z-30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <a
-              href="#"
+              href={`/#${LANG_TO_SLUG[lang]}`}
+              onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               aria-label="Defibeo"
               className="shrink-0 inline-flex items-center"
             >
@@ -112,7 +188,7 @@ export default function App() {
                 <select
                   aria-label="Sélectionner la langue"
                   value={lang}
-                  onChange={(e) => setLang(e.target.value as LanguageCode)}
+                  onChange={(e) => handleLanguageChange(e.target.value as LanguageCode)}
                   style={{
                     position: 'absolute',
                     inset: 0,
@@ -238,7 +314,7 @@ export default function App() {
           </p>
           <div className="flex flex-wrap items-center gap-7 shrink-0">
             <a
-              href="http://deroesch.com/product/bylaw/2027/terms"
+              href="/terms"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[15px] sm:text-[18px] text-[#2b50f5] hover:text-[#2244de] no-underline transition-colors cursor-pointer"
@@ -246,7 +322,7 @@ export default function App() {
               {t.footer.terms}
             </a>
             <a
-              href="http://deroesch.com/product/bylaw/2027/privacy"
+              href="/privacy"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[15px] sm:text-[18px] text-[#2b50f5] hover:text-[#2244de] no-underline transition-colors cursor-pointer"
