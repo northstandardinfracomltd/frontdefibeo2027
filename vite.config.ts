@@ -29,11 +29,77 @@ export default defineConfig(() => {
           const indexHtml = path.resolve(distDir, 'index.html');
           const notFoundHtml = path.resolve(distDir, '404.html');
           if (fs.existsSync(indexHtml)) {
-            fs.copyFileSync(indexHtml, notFoundHtml);
+            const baseHtml = fs.readFileSync(indexHtml, 'utf-8');
+
+            // 404 fallback should never be indexed as a duplicate of the homepage
+            fs.writeFileSync(
+              notFoundHtml,
+              baseHtml.replace(
+                '<meta name="robots" content="index, follow" />',
+                '<meta name="robots" content="noindex, follow" />'
+              )
+            );
+
+            // Legal placeholder routes (/terms, /privacy): HTTP 200, self-canonical, noindex until full legal copy is published
             for (const route of ['terms', 'privacy']) {
               const routeDir = path.resolve(distDir, route);
               fs.mkdirSync(routeDir, {recursive: true});
-              fs.copyFileSync(indexHtml, path.resolve(routeDir, 'index.html'));
+              const routeHtml = baseHtml
+                .replace(
+                  '<meta name="robots" content="index, follow" />',
+                  '<meta name="robots" content="noindex, follow" />'
+                )
+                .replace(
+                  '<link rel="canonical" href="https://defibeo.com/" />',
+                  `<link rel="canonical" href="https://defibeo.com/${route}" />`
+                );
+              fs.writeFileSync(path.resolve(routeDir, 'index.html'), routeHtml);
+            }
+
+            // Static HTTP 200 redirect stubs for legacy paths reported as 404 or crawled-not-indexed in Google Search Console
+            const legacyRedirects: Array<{
+              from: string;
+              to: string;
+              canonical: string;
+            }> = [
+              {from: 'fr', to: 'https://defibeo.com/#fr', canonical: 'https://defibeo.com/'},
+              {from: 'en', to: 'https://defibeo.com/#en', canonical: 'https://defibeo.com/'},
+              {from: 'eng', to: 'https://defibeo.com/#en', canonical: 'https://defibeo.com/'},
+              {from: 'es', to: 'https://defibeo.com/#es', canonical: 'https://defibeo.com/'},
+              {from: 'pt', to: 'https://defibeo.com/#pt', canonical: 'https://defibeo.com/'},
+              {from: 'nl', to: 'https://defibeo.com/#nl', canonical: 'https://defibeo.com/'},
+              {from: 'de', to: 'https://defibeo.com/#de', canonical: 'https://defibeo.com/'},
+              {from: 'ch', to: 'https://defibeo.com/#fr', canonical: 'https://defibeo.com/'},
+              {from: 'be', to: 'https://defibeo.com/#fr', canonical: 'https://defibeo.com/'},
+              {from: 'uk', to: 'https://defibeo.com/#en', canonical: 'https://defibeo.com/'},
+              {from: 'documents', to: 'https://defibeo.com/', canonical: 'https://defibeo.com/'},
+              {from: 'documents/privacypolicy', to: 'https://defibeo.com/privacy', canonical: 'https://defibeo.com/privacy'},
+              {from: 'documents/dataprotection', to: 'https://defibeo.com/privacy', canonical: 'https://defibeo.com/privacy'},
+              {from: 'documents/termsuse', to: 'https://defibeo.com/terms', canonical: 'https://defibeo.com/terms'},
+              {from: 'privacypolicy', to: 'https://defibeo.com/privacy', canonical: 'https://defibeo.com/privacy'},
+              {from: 'termsofuse', to: 'https://defibeo.com/terms', canonical: 'https://defibeo.com/terms'},
+              {from: 'publicfiles', to: 'https://defibeo.com/', canonical: 'https://defibeo.com/'},
+            ];
+
+            for (const {from, to, canonical} of legacyRedirects) {
+              const targetDir = path.resolve(distDir, from);
+              fs.mkdirSync(targetDir, {recursive: true});
+              const redirectHtml = `<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Defibeo — Redirection</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="${canonical}" />
+    <meta http-equiv="refresh" content="0; url=${to}" />
+    <script>window.location.replace(${JSON.stringify(to)});</script>
+  </head>
+  <body>
+    <p>Redirection vers <a href="${to}">${to}</a>…</p>
+  </body>
+</html>
+`;
+              fs.writeFileSync(path.resolve(targetDir, 'index.html'), redirectHtml);
             }
           }
         },

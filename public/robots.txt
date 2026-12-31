@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /publicfiles
+
+Sitemap: https://defibeo.com/sitemap.xml

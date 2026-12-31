@@ -42,15 +42,51 @@ function getLanguageFromHash(): LanguageCode {
   return SLUG_TO_LANG[rawSlug] ?? 'FR';
 }
 
+const LEGACY_LANG_PATHS: Record<string, LanguageCode> = {
+  '/fr': 'FR',
+  '/en': 'ENG',
+  '/eng': 'ENG',
+  '/de': 'DE',
+  '/nl': 'NL',
+  '/es': 'ES',
+  '/pt': 'PT',
+  '/ch': 'FR',
+  '/be': 'FR',
+  '/uk': 'ENG',
+};
+
+const LEGACY_PRIVACY_PATHS = new Set([
+  '/documents/privacypolicy',
+  '/documents/dataprotection',
+  '/privacypolicy',
+]);
+
+const LEGACY_TERMS_PATHS = new Set([
+  '/documents/termsuse',
+  '/termsofuse',
+]);
+
 function getNormalizedPath(): string {
   if (typeof window === 'undefined') return '/';
   const cleaned = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-  return cleaned || '/';
+  if (!cleaned || cleaned === '/index.html') return '/';
+  if (LEGACY_PRIVACY_PATHS.has(cleaned)) return '/privacy';
+  if (LEGACY_TERMS_PATHS.has(cleaned)) return '/terms';
+  return cleaned;
+}
+
+function getInitialLanguage(): LanguageCode {
+  if (typeof window === 'undefined') return 'FR';
+  const rawPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  if (LEGACY_LANG_PATHS[rawPath]) {
+    return LEGACY_LANG_PATHS[rawPath];
+  }
+  return getLanguageFromHash();
 }
 
 export default function App() {
   const [pathname, setPathname] = useState<string>(() => getNormalizedPath());
-  const [lang, setLang] = useState<LanguageCode>(() => getLanguageFromHash());
+  const [lang, setLang] = useState<LanguageCode>(() => getInitialLanguage());
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [showHdsBanner, setShowHdsBanner] = useState(true);
@@ -61,12 +97,29 @@ export default function App() {
     setLang(nextLang);
     if (typeof window !== 'undefined') {
       const slug = LANG_TO_SLUG[nextLang];
-      const basePath = window.location.pathname || '/';
-      window.history.replaceState(null, '', `${basePath}#${slug}`);
+      window.history.replaceState(null, '', `/#${slug}`);
     }
   };
 
   useEffect(() => {
+    const rawPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+    if (rawPath === '/index.html') {
+      window.history.replaceState(null, '', `/${window.location.hash || ''}`);
+    } else if (LEGACY_LANG_PATHS[rawPath]) {
+      const slug = LANG_TO_SLUG[LEGACY_LANG_PATHS[rawPath]];
+      window.history.replaceState(null, '', `/#${slug}`);
+      setPathname('/');
+    } else if (rawPath === '/documents' || rawPath === '/publicfiles') {
+      window.history.replaceState(null, '', '/');
+      setPathname('/');
+    } else if (LEGACY_PRIVACY_PATHS.has(rawPath)) {
+      window.history.replaceState(null, '', '/privacy');
+      setPathname('/privacy');
+    } else if (LEGACY_TERMS_PATHS.has(rawPath)) {
+      window.history.replaceState(null, '', '/terms');
+      setPathname('/terms');
+    }
+
     const syncFromLocation = () => {
       setPathname(getNormalizedPath());
       const rawSlug = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
